@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "8126af9a5e1a607c4f0824e113f64208574336f6d973e266387ca6761be5af05",
-      "source": {
-        "revision": "3366976c065fadfd5ac142e45f1314640b2b2c7a",
-        "path": "README.md",
-        "sha256": "e0367fd7f22531a7a978227c3c13e1fb83913e42fcdf84261fd3d1b8f7c7f78d",
-        "authors": [
-          "Ali Ashter"
-        ],
-        "locator": "Ali Ashter, OEIS A397526, revision twenty, lines two through twelve, table of counts, finite verification on line nine and examples for six and eighteen.",
-        "prior_credit": "Ali Ashter supplied the table, examples, programs and verification range in A397526. Jason Yuen adjusted the Mathematica output to print all 87 terms. Open Math Agents records finite existence checks through index 6000 by contributors including faddat, josephabickel, dogaozden and derek1403."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $n$ let $a(n)$ count the ordered pairs of primes $(p,q)$ such that\n$$p+q=6n,\\qquad 2p+1\\ \\text{and}\\ 4q+1\\ \\text{are prime}.$$\nThe roles of the summands are fixed. They may be equal.\n\nFor every positive integer $n$, the following count equals $a(n)$. Scan the primes $q$ from $2$ through $6n-2$ and count each $q$ once if $6n-q$, $2(6n-q)+1$ and $4q+1$ are all prime.\n\nThe counts from $a(1)$ to $a(87)$ in row order are\n\n$1,1,2,1,1,2,2,3,2,2,3,2,3,3,4$\n\n$5,4,3,1,5,5,3,3,2,5,4,3,5,2,5$\n\n$5,4,3,5,5,5,4,4,2,4,6,6,4,2,4$\n\n$5,4,5,3,4,6,5,7,3,7,4,1,3,2,5$\n\n$5,5,5,2,5,4,3,2,3,4,4,6,6,4,4$\n\n$7,4,2,3,3,7,4,7,4,5,6,6$\n\nThe only pair for $6$ is $(3,3)$, giving the additional primes $7$ and $13$. For $18$ the complete list is $(11,7)$ and $(5,13)$. The additional primes are $23,29$ and $11,53$ respectively.\n\nAli Ashter reports that $a(n)>0$ for every integer $1\\le n\\le 22906492166$.",
@@ -35,7 +23,43 @@
           "title": "六的倍数在两种附加素性条件下的表示数和验证范围",
           "value": "核对每个正下标下按第二个加数计数与直接枚举有序对是否一致。分别检验前 87 项的精确数值和原文报告的存在范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first list position corresponds to one. The table ends at 87. The examples specify all solutions, so the additional primes follow by evaluation. The range is inclusive and starts at one.",
+        "correspondence": {
+          "conclusion": "The scan of second summands gives the ordered pair count for every positive index. The listed counts and both examples are exact. Each index in the stated finite range admits a pair.",
+          "correspondence": "The fourth conjunct compares the scan in the program on line twelve with direct enumeration in the definition on line five for every positive index. The square of indices from zero to the sum includes every possible pair. The scan includes zero, one and the two largest candidates as well. They contribute nothing because one summand is less than two. The first three conjuncts concern the printed data and examples. Only the final conjunct carries the reported bound. For a fixed prime q no greater than the sum, the only possible p is the sum minus q. The equation requires the full sum. The two primality tests are assigned to the first and second prime respectively. The reversed pair must pass its own tests. Existence of a pair is equivalent to a positive count. The first list position corresponds to one. The table ends at 87. The examples specify all solutions, so the additional primes follow by evaluation. The range is inclusive and starts at one.",
+          "definitions": "The counting rule applies for every positive $n$. The table gives exact numbers through $n=87$. The reported existence check ends at $n=22906492166$, where the sum is $137438952996$.",
+          "hypotheses": "Positive n for the counting identity, indices one through 87 for entries of the table and one through 22906492166 for the existence check.",
+          "reviewer": "site-review-urg819qRzCESRE67nKbq96BqAD6-Fl69E4XgVUBvtHg",
+          "scope": "The count identity is unrestricted on positive integers. The first list position corresponds to one. The table ends at 87. The examples specify all solutions, so the additional primes follow by evaluation. The range is inclusive and starts at one.",
+          "source_statement": "For a positive integer $n$ let $a(n)$ count the ordered pairs of primes $(p,q)$ such that\n$$p+q=6n,\\qquad 2p+1\\ \\text{and}\\ 4q+1\\ \\text{are prime}.$$\nThe roles of the summands are fixed. They may be equal.\n\nFor every positive integer $n$, the following count equals $a(n)$. Scan the primes $q$ from $2$ through $6n-2$ and count each $q$ once if $6n-q$, $2(6n-q)+1$ and $4q+1$ are all prime.\n\nThe counts from $a(1)$ to $a(87)$ in row order are\n\n$1,1,2,1,1,2,2,3,2,2,3,2,3,3,4$\n\n$5,4,3,1,5,5,3,3,2,5,4,3,5,2,5$\n\n$5,4,3,5,5,5,4,4,2,4,6,6,4,2,4$\n\n$5,4,5,3,4,6,5,7,3,7,4,1,3,2,5$\n\n$5,5,5,2,5,4,3,2,3,4,4,6,6,4,4$\n\n$7,4,2,3,3,7,4,7,4,5,6,6$\n\nThe only pair for $6$ is $(3,3)$, giving the additional primes $7$ and $13$. For $18$ the complete list is $(11,7)$ and $(5,13)$. The additional primes are $23,29$ and $11,53$ respectively.\n\nAli Ashter reports that $a(n)>0$ for every integer $1\\le n\\le 22906492166$."
+        },
+        "dependencies": "Natural primes, addition, multiplication, subtraction of a bounded summand, list products, filtering and indexing.",
+        "domains": "The counting rule applies for every positive $n$. The table gives exact numbers through $n=87$. The reported existence check ends at $n=22906492166$, where the sum is $137438952996$.",
+        "evidence": {
+          "audit_sha256": "a6a3de929f9d6aae75c130f30ee02e6ff5157d179d0e41556a4f5aef3b993db0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1765e47149edb6a75d3bf39eed23320e27a101a9ac359ea411f0351fd5a35f2f"
+        },
+        "nonvacuity": "The table starts with one pair at six. At the last index the pair 10709 and 137438942287 passes all four primality checks.",
+        "preparer": "site-publication-3366976c065fadfd5ac142e45f1314640b2b2c7a",
+        "reviewer": "site-review-urg819qRzCESRE67nKbq96BqAD6-Fl69E4XgVUBvtHg",
+        "source_sha256": "e0367fd7f22531a7a978227c3c13e1fb83913e42fcdf84261fd3d1b8f7c7f78d",
+        "target_digest": "8126af9a5e1a607c4f0824e113f64208574336f6d973e266387ca6761be5af05"
+      },
+      "source": {
+        "authors": [
+          "Ali Ashter"
+        ],
+        "locator": "Ali Ashter, OEIS A397526, revision twenty, lines two through twelve, table of counts, finite verification on line nine and examples for six and eighteen.",
+        "path": "README.md",
+        "prior_credit": "Ali Ashter supplied the table, examples, programs and verification range in A397526. Jason Yuen adjusted the Mathematica output to print all 87 terms. Open Math Agents records finite existence checks through index 6000 by contributors including faddat, josephabickel, dogaozden and derek1403.",
+        "revision": "3366976c065fadfd5ac142e45f1314640b2b2c7a",
+        "sha256": "e0367fd7f22531a7a978227c3c13e1fb83913e42fcdf84261fd3d1b8f7c7f78d"
+      },
+      "state": "ready",
+      "target_digest": "8126af9a5e1a607c4f0824e113f64208574336f6d973e266387ca6761be5af05"
     }
   }
 }
