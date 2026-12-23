@@ -1,0 +1,147 @@
+{
+  "clauses": [
+    {
+      "excerpt": "p and q are primes",
+      "id": "pair",
+      "lean_fragment": "p.Prime ∧ q.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6*n as p + q",
+      "id": "sum",
+      "lean_fragment": "p + q = 6 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2*p+1 and 4*q+1 are also prime",
+      "id": "additional",
+      "lean_fragment": "(2 * p + 1).Prime ∧ (4 * q + 1).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways",
+      "id": "count",
+      "lean_fragment": "((List.range (6 * n + 1)).filter (fun q => decide (ashterSixPair n (6 * n - q) q))).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,1,2,1,1,2,2,3,2,2,3,2,3,3,4,5,4,3,1,5,5,3,3,2,5,4,3,5,2,5,5,4,3,5,",
+      "id": "first",
+      "lean_fragment": "1,1,2,1,1,2,2,3,2,2,3,2,3,3,4,5,4,3,1,5,5,3,3,2,5,4,3,5,2,5,5,4,3,5,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5,5,4,4,2,4,6,6,4,2,4,5,4,5,3,4,6,5,7,3,7,4,1,3,2,5,5,5,5,2,5,4,3,2,",
+      "id": "middle",
+      "lean_fragment": "5,5,4,4,2,4,6,6,4,2,4,5,4,5,3,4,6,5,7,3,7,4,1,3,2,5,5,5,5,2,5,4,3,2,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3,4,4,6,6,4,4,7,4,2,3,3,7,4,7,4,5,6,6",
+      "id": "last",
+      "lean_fragment": "3,4,4,6,6,4,4,7,4,2,3,3,7,4,7,4,5,6,6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Table[a[n], {n, 1, 87}]",
+      "id": "index",
+      "lean_fragment": "i < 87 → ashterSixTable[i]? = some (ashterSixCount (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(1) = 1 since 6 = 3 + 3",
+      "id": "six",
+      "lean_fragment": "ashterSixPair 1 p q ↔ p = 3 ∧ q = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(3) = 2 since 18 = 11 + 7 with 11, 7, 23 and 29 all prime; 18 = 5 + 13",
+      "id": "eighteen",
+      "lean_fragment": "ashterSixPair 3 p q ↔ (p,q) ∈ [(11,7),(5,13)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "verified for all n <= 22906492166",
+      "id": "range",
+      "lean_fragment": "0 < n → n ≤ 22906492166 → ∃ p q : ℕ, ashterSixPair n p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a[n_] := With[{m = 6 n}, Count[Prime[Range[PrimePi[m - 2]]], q_ /; PrimeQ[4 q + 1] && PrimeQ[m - q] && PrimeQ[2 (m - q) + 1]]]",
+      "id": "scan",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ashterSixCount n =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of ways to write 6*n as p + q",
+      "id": "ordered",
+      "lean_fragment": "((List.range (6 * n + 1)).product (List.range (6 * n + 1))).filter",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3366976c065fadfd5ac142e45f1314640b2b2c7a",
+  "reading": {
+    "en": {
+      "contribution": "Check that counting second summands gives the full ordered pair count for every positive index. Check the first 87 counts and the reported existence range separately.",
+      "credit": "Ali Ashter supplied the table, examples, programs and verification range in A397526. Jason Yuen adjusted the Mathematica output to print all 87 terms. Open Math Agents records finite existence checks through index 6000 by contributors including faddat, josephabickel, dogaozden and derek1403.",
+      "motivation": "How often do both tests succeed at a given sum?",
+      "statement": "For a positive integer $n$ let $a(n)$ count the ordered pairs of primes $(p,q)$ such that\n$$p+q=6n,\\qquad 2p+1\\ \\text{and}\\ 4q+1\\ \\text{are prime}.$$\nThe roles of the summands are fixed. They may be equal.\n\nFor every positive integer $n$, the following count equals $a(n)$. Scan the primes $q$ from $2$ through $6n-2$ and count each $q$ once if $6n-q$, $2(6n-q)+1$ and $4q+1$ are all prime.\n\nThe counts from $a(1)$ to $a(87)$ in row order are\n\n$1,1,2,1,1,2,2,3,2,2,3,2,3,3,4$\n\n$5,4,3,1,5,5,3,3,2,5,4,3,5,2,5$\n\n$5,4,3,5,5,5,4,4,2,4,6,6,4,2,4$\n\n$5,4,5,3,4,6,5,7,3,7,4,1,3,2,5$\n\n$5,5,5,2,5,4,3,2,3,4,4,6,6,4,4$\n\n$7,4,2,3,3,7,4,7,4,5,6,6$\n\nThe only pair for $6$ is $(3,3)$, giving the additional primes $7$ and $13$. For $18$ the complete list is $(11,7)$ and $(5,13)$. The additional primes are $23,29$ and $11,53$ respectively.\n\nAli Ashter reports that $a(n)>0$ for every integer $1\\le n\\le 22906492166$.",
+      "title": "Counts and verification range for sums of two primes with different prime conditions"
+    },
+    "zh": {
+      "contribution": "核对每个正下标下按第二个加数计数与直接枚举有序对是否一致。分别检验前 87 项的精确数值和原文报告的存在范围。",
+      "credit": "Ali Ashter 在 A397526 中提供了计数表、例子、程序和验证范围。Jason Yuen 调整了 Mathematica 程序的输出上限，使其打印全部 87 项。Open Math Agents 中 faddat、josephabickel、dogaozden 和 derek1403 等人参与了截至下标 6000 的存在性核查。",
+      "motivation": "固定一个和，有多少对素数能同时通过两项检验？",
+      "statement": "对正整数 $n$，记 $a(n)$ 为有序素数对 $(p,q)$ 的个数，要求 $2p+1$ 和 $4q+1$ 均为素数，且满足\n$$p+q=6n.$$\n两个加数各有自己的条件，允许相等。\n\n对每个正整数 $n$，以下计数都等于 $a(n)$。枚举从 $2$ 到 $6n-2$ 的素数 $q$，若 $6n-q$、$2(6n-q)+1$ 和 $4q+1$ 都是素数，就把这个 $q$ 计入一次。\n\n从 $a(1)$ 到 $a(87)$，逐行接续得到\n\n$1,1,2,1,1,2,2,3,2,2,3,2,3,3,4$\n\n$5,4,3,1,5,5,3,3,2,5,4,3,5,2,5$\n\n$5,4,3,5,5,5,4,4,2,4,6,6,4,2,4$\n\n$5,4,5,3,4,6,5,7,3,7,4,1,3,2,5$\n\n$5,5,5,2,5,4,3,2,3,4,4,6,6,4,4$\n\n$7,4,2,3,3,7,4,7,4,5,6,6$\n\n和为 $6$ 的只有 $(3,3)$，另外两个素数为 $7$ 和 $13$。和为 $18$ 的恰有 $(11,7)$ 和 $(5,13)$ 两对，另外两个素数分别为 $23,29$ 和 $11,53$。\n\nAli Ashter 报告，对于所有满足 $1\\le n\\le 22906492166$ 的整数 $n$，都有 $a(n)>0$。",
+      "title": "六的倍数在两种附加素性条件下的表示数和验证范围"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-203850-52E2-AshterSixCountsAndRange",
+  "review_scope": {
+    "boundary_cases": "The first list position corresponds to one. The table ends at 87. The examples specify all solutions, so the additional primes follow by evaluation. The range is inclusive and starts at one.",
+    "correspondence": {
+      "conclusion": "The scan of second summands gives the ordered pair count for every positive index. The listed counts and both examples are exact. Each index in the stated finite range admits a pair.",
+      "correspondence": "The fourth conjunct compares the scan in the program on line twelve with direct enumeration in the definition on line five for every positive index. The square of indices from zero to the sum includes every possible pair. The scan includes zero, one and the two largest candidates as well. They contribute nothing because one summand is less than two. The first three conjuncts concern the printed data and examples. Only the final conjunct carries the reported bound. For a fixed prime q no greater than the sum, the only possible p is the sum minus q. The equation requires the full sum. The two primality tests are assigned to the first and second prime respectively. The reversed pair must pass its own tests. Existence of a pair is equivalent to a positive count. The first list position corresponds to one. The table ends at 87. The examples specify all solutions, so the additional primes follow by evaluation. The range is inclusive and starts at one.",
+      "definitions": "The counting rule applies for every positive $n$. The table gives exact numbers through $n=87$. The reported existence check ends at $n=22906492166$, where the sum is $137438952996$.",
+      "hypotheses": "Positive n for the counting identity, indices one through 87 for entries of the table and one through 22906492166 for the existence check.",
+      "reviewer": "site-review-urg819qRzCESRE67nKbq96BqAD6-Fl69E4XgVUBvtHg",
+      "scope": "The count identity is unrestricted on positive integers. The first list position corresponds to one. The table ends at 87. The examples specify all solutions, so the additional primes follow by evaluation. The range is inclusive and starts at one.",
+      "source_statement": "For a positive integer $n$ let $a(n)$ count the ordered pairs of primes $(p,q)$ such that\n$$p+q=6n,\\qquad 2p+1\\ \\text{and}\\ 4q+1\\ \\text{are prime}.$$\nThe roles of the summands are fixed. They may be equal.\n\nFor every positive integer $n$, the following count equals $a(n)$. Scan the primes $q$ from $2$ through $6n-2$ and count each $q$ once if $6n-q$, $2(6n-q)+1$ and $4q+1$ are all prime.\n\nThe counts from $a(1)$ to $a(87)$ in row order are\n\n$1,1,2,1,1,2,2,3,2,2,3,2,3,3,4$\n\n$5,4,3,1,5,5,3,3,2,5,4,3,5,2,5$\n\n$5,4,3,5,5,5,4,4,2,4,6,6,4,2,4$\n\n$5,4,5,3,4,6,5,7,3,7,4,1,3,2,5$\n\n$5,5,5,2,5,4,3,2,3,4,4,6,6,4,4$\n\n$7,4,2,3,3,7,4,7,4,5,6,6$\n\nThe only pair for $6$ is $(3,3)$, giving the additional primes $7$ and $13$. For $18$ the complete list is $(11,7)$ and $(5,13)$. The additional primes are $23,29$ and $11,53$ respectively.\n\nAli Ashter reports that $a(n)>0$ for every integer $1\\le n\\le 22906492166$."
+    },
+    "dependencies": "Natural primes, addition, multiplication, subtraction of a bounded summand, list products, filtering and indexing.",
+    "domains": "The counting rule applies for every positive $n$. The table gives exact numbers through $n=87$. The reported existence check ends at $n=22906492166$, where the sum is $137438952996$.",
+    "nonvacuity": "The table starts with one pair at six. At the last index the pair 10709 and 137438942287 passes all four primality checks.",
+    "preparer": "site-publication-3366976c065fadfd5ac142e45f1314640b2b2c7a",
+    "reviewer": "site-review-urg819qRzCESRE67nKbq96BqAD6-Fl69E4XgVUBvtHg",
+    "source_sha256": "e0367fd7f22531a7a978227c3c13e1fb83913e42fcdf84261fd3d1b8f7c7f78d",
+    "target_digest": "8126af9a5e1a607c4f0824e113f64208574336f6d973e266387ca6761be5af05"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ali Ashter"
+    ],
+    "locator": "Ali Ashter, OEIS A397526, revision twenty, lines two through twelve, table of counts, finite verification on line nine and examples for six and eighteen.",
+    "path": "README.md",
+    "prior_credit": "Ali Ashter supplied the table, examples, programs and verification range in A397526. Jason Yuen adjusted the Mathematica output to print all 87 terms. Open Math Agents records finite existence checks through index 6000 by contributors including faddat, josephabickel, dogaozden and derek1403.",
+    "revision": "3366976c065fadfd5ac142e45f1314640b2b2c7a",
+    "sha256": "e0367fd7f22531a7a978227c3c13e1fb83913e42fcdf84261fd3d1b8f7c7f78d"
+  },
+  "source_digest": "e0367fd7f22531a7a978227c3c13e1fb83913e42fcdf84261fd3d1b8f7c7f78d",
+  "sources": {
+    "README.md": {
+      "sha256": "e0367fd7f22531a7a978227c3c13e1fb83913e42fcdf84261fd3d1b8f7c7f78d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef ashterSixPair (n p q : ℕ) : Prop :=\n  p.Prime ∧ q.Prime ∧ (2 * p + 1).Prime ∧ (4 * q + 1).Prime ∧ p + q = 6 * n\n\nopen scoped Classical\n\nnoncomputable def ashterSixCount (n : ℕ) : ℕ :=\n  ((List.range (6 * n + 1)).filter (fun q => decide (ashterSixPair n (6 * n - q) q))).length\n\ndef ashterSixTable : List ℕ :=\n  [1,1,2,1,1,2,2,3,2,2,3,2,3,3,4,5,4,3,1,5,5,3,3,2,5,4,3,5,2,5,5,4,3,5,\n   5,5,4,4,2,4,6,6,4,2,4,5,4,5,3,4,6,5,7,3,7,4,1,3,2,5,5,5,5,2,5,4,3,2,\n   3,4,4,6,6,4,4,7,4,2,3,3,7,4,7,4,5,6,6]\n\ndef wishpool_target_prop : Prop :=\n  (∀ i : ℕ, i < 87 → ashterSixTable[i]? = some (ashterSixCount (i + 1))) ∧\n  (∀ p q : ℕ, ashterSixPair 1 p q ↔ p = 3 ∧ q = 3) ∧\n  (∀ p q : ℕ, ashterSixPair 3 p q ↔ (p,q) ∈ [(11,7),(5,13)]) ∧\n  (∀ n : ℕ, 0 < n → ashterSixCount n =\n    (((List.range (6 * n + 1)).product (List.range (6 * n + 1))).filter\n      (fun x => decide (x.1.Prime ∧ x.2.Prime ∧ x.1 + x.2 = 6 * n ∧\n        (2 * x.1 + 1).Prime ∧ (4 * x.2 + 1).Prime))).length) ∧\n  (∀ n : ℕ, 0 < n → n ≤ 22906492166 → ∃ p q : ℕ, ashterSixPair n p q)\n",
+    "state": "preparing",
+    "target_digest": "8126af9a5e1a607c4f0824e113f64208574336f6d973e266387ca6761be5af05"
+  },
+  "target_id": "proposition"
+}
